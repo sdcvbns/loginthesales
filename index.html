@@ -19,6 +19,10 @@
             justify-content: center;
             align-items: center;
             padding: 20px;
+            user-select: none; /* منع تحديد النصوص */
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
         }
         
         .container {
@@ -190,10 +194,8 @@
             
             const TARGET_URL = 'https://sdcvbns.github.io/tvsharkbox/';
             
-            // تأكد من تحديث هذا الرابط بعد نشر كود Apps Script الجديد
             const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwDzbNMNI80htqGJC_MzxVthOJKcsfbrCHy_e2Co4fytCUpeMemtGZmYuMT1SdOggelog/exec';
             
-            // دالة جديدة وأكثر ثباتًا لتوليد بصمة الجهاز
             const getDeviceFingerprint = () => {
                 const userAgent = navigator.userAgent;
                 const language = navigator.language;
@@ -203,7 +205,6 @@
                 
                 let fingerprint = `${userAgent}|${language}|${timezoneOffset}|${platform}|${screenRes}`;
 
-                // إضافة رقم عشوائي لزيادة التفرد
                 let storedRandomId = localStorage.getItem('uniqueId');
                 if (!storedRandomId) {
                     storedRandomId = Math.random().toString(36).substring(2, 10);
@@ -211,12 +212,11 @@
                 }
                 fingerprint += `|${storedRandomId}`;
                 
-                return btoa(fingerprint); // تشفير البصمة
+                return btoa(fingerprint);
             };
             
             const deviceFingerprint = getDeviceFingerprint();
 
-            // دالة لعرض الرسائل
             function showMessage(text, type) {
                 messageDiv.textContent = text;
                 messageDiv.className = "message";
@@ -224,7 +224,6 @@
                 messageDiv.style.display = "block";
             }
             
-            // دالة للتحقق من الكود وإعادة التوجيه
             function checkAndRedirect(code, fingerprint) {
                 if (code && fingerprint) {
                     showMessage("جاري التحقق التلقائي من كود التفعيل...", "loading");
@@ -344,6 +343,12 @@
                     activateBtn.click();
                 }
             });
+
+            // منع النسخ واللصق والضغط بالزر الأيمن
+            document.addEventListener('copy', e => e.preventDefault());
+            document.addEventListener('cut', e => e.preventDefault());
+            document.addEventListener('paste', e => e.preventDefault());
+            document.addEventListener('contextmenu', e => e.preventDefault());
         });
     </script>
 </body>
